@@ -15,9 +15,19 @@
     <h1>Яблоки</h1>
 
     <p>
-        <a href="{{ route('apples.create') }}" class='btn btn-success'>Найти яблоки на дереве</a>
-        <a href="{{ route('apples.fall') }}" class='btn btn-success'>Потрясти дерево</a>
-        <a href="{{ route('apples.delete') }}" class='btn btn-danger'>Убрать испорченные яблоки</a>
+        <form action="{{ route('apples.create') }}" method="POST" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-success">Найти яблоки на дереве</button>
+        </form>
+        <form action="{{ route('apples.fall') }}" method="POST" class="d-inline">
+            @csrf
+            <button type="submit" class="btn btn-success">Потрясти дерево</button>
+        </form>
+        <form action="{{ route('apples.delete') }}" method="POST" class="d-inline">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger">Убрать испорченные яблоки</button>
+        </form>
     </p>
 
     @if ($apples->count() > 0)
